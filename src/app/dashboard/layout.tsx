@@ -5,6 +5,18 @@ import ProtectedRoute from '@/components/ProtectedRoute';
 import Sidebar from '@/components/Sidebar';
 import Header from '@/components/Header';
 
+/**
+ * Layout component for the dashboard area.
+ *
+ * @remarks
+ * Defines the common structure for all dashboard pages, including a sidebar, a header,
+ * and the main content area. It manages the state of the sidebar (open/closed) and
+ * ensures that all dashboard routes are protected via `ProtectedRoute`.
+ *
+ * @param props - The component props.
+ * @param props.children - The child components (dashboard pages) to render.
+ * @returns The dashboard layout structure.
+ */
 export default function DashboardLayout({
     children,
 }: {

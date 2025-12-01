@@ -4,6 +4,15 @@ import { useEffect, useState } from 'react';
 import api from '@/services/api';
 import { Edit, Trash, Plus } from 'lucide-react';
 
+/**
+ * Page component for managing blog categories.
+ *
+ * @remarks
+ * Allows administrators to list, create, edit, and delete categories.
+ * It maintains a list of categories and a form state for adding/updating entries.
+ *
+ * @returns The rendered Categories management page.
+ */
 export default function CategoriesPage() {
     const [categories, setCategories] = useState([]);
     const [name, setName] = useState('');
@@ -14,6 +23,9 @@ export default function CategoriesPage() {
         fetchCategories();
     }, []);
 
+    /**
+     * Fetches the list of categories from the API.
+     */
     const fetchCategories = async () => {
         try {
             const { data } = await api.get('/categories');
@@ -23,6 +35,11 @@ export default function CategoriesPage() {
         }
     };
 
+    /**
+     * Handles the form submission to create or update a category.
+     *
+     * @param e - The form submission event.
+     */
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
         try {
@@ -40,12 +57,22 @@ export default function CategoriesPage() {
         }
     };
 
+    /**
+     * Prepares the form for editing a specific category.
+     *
+     * @param category - The category object to be edited.
+     */
     const handleEdit = (category: any) => {
         setName(category.name);
         setSlug(category.slug);
         setEditingId(category._id);
     };
 
+    /**
+     * Deletes a category after user confirmation.
+     *
+     * @param id - The ID of the category to delete.
+     */
     const handleDelete = async (id: string) => {
         if (confirm('Are you sure?')) {
             try {

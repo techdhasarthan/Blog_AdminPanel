@@ -4,6 +4,15 @@ import { useEffect, useState } from 'react';
 import api from '@/services/api';
 import { FileText, MessageSquare, Eye, Users } from 'lucide-react';
 
+/**
+ * The main dashboard page component.
+ *
+ * @remarks
+ * Displays a summary of key metrics such as total posts, comments, users, and views.
+ * It fetches these statistics from the API on mount.
+ *
+ * @returns The rendered Dashboard overview page.
+ */
 export default function DashboardPage() {
     const [stats, setStats] = useState({
         posts: 0,
@@ -13,6 +22,14 @@ export default function DashboardPage() {
     });
 
     useEffect(() => {
+        /**
+         * Fetches statistics from the backend APIs.
+         *
+         * @remarks
+         * Currently fetches posts, comments, and users lists to calculate counts.
+         * Note: This is a temporary implementation and should ideally use a dedicated
+         * stats endpoint for better performance.
+         */
         const fetchStats = async () => {
             try {
                 // In a real app, you'd have a specific dashboard stats endpoint

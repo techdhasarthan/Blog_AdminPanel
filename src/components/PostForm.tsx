@@ -8,11 +8,28 @@ import 'react-quill/dist/quill.snow.css';
 
 const ReactQuill = dynamic(() => import('react-quill'), { ssr: false });
 
+/**
+ * Props for the PostForm component.
+ */
 interface PostFormProps {
+    /** The initial data for the post, used when editing an existing post. */
     initialData?: any;
+    /** Flag indicating if the form is in edit mode. Defaults to false. */
     isEdit?: boolean;
 }
 
+/**
+ * Form component for creating and editing blog posts.
+ *
+ * @remarks
+ * This component handles the state for post title, slug, content (using ReactQuill), excerpt,
+ * category, tags, status, and feature image. It fetches available categories and tags on mount.
+ *
+ * @param props - The component props.
+ * @param props.initialData - Optional initial data to populate the form.
+ * @param props.isEdit - Optional flag to indicate if this is an edit operation.
+ * @returns The rendered PostForm component.
+ */
 const PostForm = ({ initialData, isEdit = false }: PostFormProps) => {
     const [title, setTitle] = useState(initialData?.title || '');
     const [slug, setSlug] = useState(initialData?.slug || '');
@@ -27,6 +44,9 @@ const PostForm = ({ initialData, isEdit = false }: PostFormProps) => {
     const router = useRouter();
 
     useEffect(() => {
+        /**
+         * Fetches categories and tags from the API to populate the form options.
+         */
         const fetchData = async () => {
             const [catRes, tagRes] = await Promise.all([
                 api.get('/categories'),
@@ -38,6 +58,15 @@ const PostForm = ({ initialData, isEdit = false }: PostFormProps) => {
         fetchData();
     }, []);
 
+    /**
+     * Handles the form submission.
+     *
+     * @remarks
+     * Constructs a FormData object with the post details and sends it to the API.
+     * Redirects to the posts dashboard on success.
+     *
+     * @param e - The form submission event.
+     */
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
         const formData = new FormData();
@@ -65,10 +94,18 @@ const PostForm = ({ initialData, isEdit = false }: PostFormProps) => {
         }
     };
 
+    /**
+     * Auto-generates a slug from the title input.
+     *
+     * @param e - The input change event.
+     */
     const handleSlugChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         setSlug(e.target.value.toLowerCase().replace(/ /g, '-'));
     };
 
+    /**
+     * Fills the form with sample data for demonstration or testing purposes.
+     */
     const fillSampleData = () => {
         setTitle('The Future of Web Development: What to Expect in 2025');
         setSlug('future-of-web-development-2025');

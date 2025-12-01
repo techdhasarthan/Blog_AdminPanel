@@ -4,11 +4,28 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { LayoutDashboard, FileText, Folder, Tag, MessageSquare, Users, Settings, X } from 'lucide-react';
 
+/**
+ * Props for the Sidebar component.
+ */
 interface SidebarProps {
+    /** Indicates whether the sidebar is currently open (mostly for mobile view). */
     isOpen: boolean;
+    /** Callback function to close the sidebar. */
     onClose: () => void;
 }
 
+/**
+ * Sidebar navigation component.
+ *
+ * @remarks
+ * Renders the main navigation links for the admin dashboard. It includes a responsive design
+ * with a backdrop for mobile views.
+ *
+ * @param props - The component props.
+ * @param props.isOpen - Controls the visibility of the sidebar on mobile.
+ * @param props.onClose - Function to call when the sidebar should be closed.
+ * @returns The rendered Sidebar component.
+ */
 const Sidebar = ({ isOpen, onClose }: SidebarProps) => {
     const pathname = usePathname();
 

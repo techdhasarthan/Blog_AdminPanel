@@ -4,6 +4,15 @@ import { useEffect, useState } from 'react';
 import api from '@/services/api';
 import { Edit, Trash } from 'lucide-react';
 
+/**
+ * Page component for managing blog tags.
+ *
+ * @remarks
+ * Allows administrators to list, create, edit, and delete tags.
+ * It maintains a list of tags and a form state for adding/updating entries.
+ *
+ * @returns The rendered Tags management page.
+ */
 export default function TagsPage() {
     const [tags, setTags] = useState([]);
     const [name, setName] = useState('');
@@ -14,6 +23,9 @@ export default function TagsPage() {
         fetchTags();
     }, []);
 
+    /**
+     * Fetches the list of tags from the API.
+     */
     const fetchTags = async () => {
         try {
             const { data } = await api.get('/tags');
@@ -23,6 +35,11 @@ export default function TagsPage() {
         }
     };
 
+    /**
+     * Handles the form submission to create or update a tag.
+     *
+     * @param e - The form submission event.
+     */
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
         try {
@@ -40,12 +57,22 @@ export default function TagsPage() {
         }
     };
 
+    /**
+     * Prepares the form for editing a specific tag.
+     *
+     * @param tag - The tag object to be edited.
+     */
     const handleEdit = (tag: any) => {
         setName(tag.name);
         setSlug(tag.slug);
         setEditingId(tag._id);
     };
 
+    /**
+     * Deletes a tag after user confirmation.
+     *
+     * @param id - The ID of the tag to delete.
+     */
     const handleDelete = async (id: string) => {
         if (confirm('Are you sure?')) {
             try {

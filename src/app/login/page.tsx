@@ -3,12 +3,27 @@
 import { useState } from 'react';
 import { useAuth } from '@/context/AuthContext';
 
+/**
+ * The login page component.
+ *
+ * @remarks
+ * Provides a form for users to authenticate with their email and password.
+ * It uses the `useAuth` hook to perform the login action and handles
+ * error display if authentication fails.
+ *
+ * @returns The rendered Login page.
+ */
 export default function LoginPage() {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [error, setError] = useState('');
     const { login } = useAuth();
 
+    /**
+     * Handles the login form submission.
+     *
+     * @param e - The form submission event.
+     */
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
         setError('');
