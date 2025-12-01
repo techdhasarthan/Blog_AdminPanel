@@ -5,6 +5,15 @@ import api from '@/services/api';
 import Link from 'next/link';
 import { Edit, Trash, Plus } from 'lucide-react';
 
+/**
+ * Page component for managing blog posts.
+ *
+ * @remarks
+ * Displays a list of posts with their details (title, author, category, status).
+ * Provides options to create a new post, edit an existing one, or delete a post.
+ *
+ * @returns The rendered Posts management page.
+ */
 export default function PostsPage() {
     const [posts, setPosts] = useState([]);
 
@@ -12,6 +21,9 @@ export default function PostsPage() {
         fetchPosts();
     }, []);
 
+    /**
+     * Fetches the list of posts from the API.
+     */
     const fetchPosts = async () => {
         try {
             const { data } = await api.get('/posts');
@@ -21,6 +33,11 @@ export default function PostsPage() {
         }
     };
 
+    /**
+     * Deletes a post after user confirmation.
+     *
+     * @param id - The ID of the post to delete.
+     */
     const handleDelete = async (id: string) => {
         if (confirm('Are you sure you want to delete this post?')) {
             try {

@@ -3,10 +3,25 @@
 import { useAuth } from '@/context/AuthContext';
 import { LogOut, Menu } from 'lucide-react';
 
+/**
+ * Props for the Header component.
+ */
 interface HeaderProps {
+    /** Callback function to handle the menu button click (typically for mobile sidebar toggle). */
     onMenuClick: () => void;
 }
 
+/**
+ * Header component for the application.
+ *
+ * @remarks
+ * Displays the current user's name, a logout button, and a menu toggle button for mobile views.
+ * It uses the `useAuth` hook to access user information and the logout function.
+ *
+ * @param props - The component props.
+ * @param props.onMenuClick - Function to call when the menu icon is clicked.
+ * @returns The rendered Header component.
+ */
 const Header = ({ onMenuClick }: HeaderProps) => {
     const { user, logout } = useAuth();
 

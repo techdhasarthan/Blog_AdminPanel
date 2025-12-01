@@ -4,6 +4,15 @@ import { useEffect, useState } from 'react';
 import api from '@/services/api';
 import { Edit, Trash, Plus } from 'lucide-react';
 
+/**
+ * Page component for managing users.
+ *
+ * @remarks
+ * Allows administrators to list, create, edit, and delete users.
+ * It uses a modal for adding and updating user information, including role assignment.
+ *
+ * @returns The rendered Users management page.
+ */
 export default function UsersPage() {
     const [users, setUsers] = useState([]);
     const [isModalOpen, setIsModalOpen] = useState(false);
@@ -14,6 +23,9 @@ export default function UsersPage() {
         fetchUsers();
     }, []);
 
+    /**
+     * Fetches the list of users from the API.
+     */
     const fetchUsers = async () => {
         try {
             const { data } = await api.get('/users');
@@ -23,6 +35,11 @@ export default function UsersPage() {
         }
     };
 
+    /**
+     * Handles the form submission to create or update a user.
+     *
+     * @param e - The form submission event.
+     */
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
         try {
@@ -42,12 +59,22 @@ export default function UsersPage() {
         }
     };
 
+    /**
+     * Opens the modal and pre-fills the form for editing a specific user.
+     *
+     * @param user - The user object to be edited.
+     */
     const handleEdit = (user: any) => {
         setEditingUser(user);
         setFormData({ name: user.name, email: user.email, password: '', role: user.role });
         setIsModalOpen(true);
     };
 
+    /**
+     * Deletes a user after user confirmation.
+     *
+     * @param id - The ID of the user to delete.
+     */
     const handleDelete = async (id: string) => {
         if (confirm('Are you sure?')) {
             try {

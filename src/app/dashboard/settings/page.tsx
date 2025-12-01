@@ -3,6 +3,15 @@
 import { useEffect, useState } from 'react';
 import api from '@/services/api';
 
+/**
+ * Page component for managing global application settings.
+ *
+ * @remarks
+ * Allows administrators to configure site-wide settings such as site name, logos,
+ * social links, hero banner content, and SEO defaults.
+ *
+ * @returns The rendered Settings management page.
+ */
 export default function SettingsPage() {
     const [settings, setSettings] = useState({
         siteName: '',
@@ -31,6 +40,12 @@ export default function SettingsPage() {
         fetchSettings();
     }, []);
 
+    /**
+     * Fetches the current settings from the API.
+     *
+     * @remarks
+     * Populates the state with fetched data, ensuring all nested objects exist to prevent errors.
+     */
     const fetchSettings = async () => {
         try {
             const { data } = await api.get('/settings');
@@ -46,6 +61,11 @@ export default function SettingsPage() {
         }
     };
 
+    /**
+     * Handles the form submission to save settings.
+     *
+     * @param e - The form submission event.
+     */
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
         try {

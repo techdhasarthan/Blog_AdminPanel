@@ -5,11 +5,26 @@ import PostForm from '@/components/PostForm';
 import api from '@/services/api';
 import { useParams } from 'next/navigation';
 
+/**
+ * Page component for editing an existing blog post.
+ *
+ * @remarks
+ * Fetches the post data based on the ID from the URL parameters and renders
+ * the `PostForm` component in edit mode with the fetched data.
+ *
+ * @returns The rendered Edit Post page.
+ */
 export default function EditPostPage() {
     const { id } = useParams();
     const [post, setPost] = useState(null);
 
     useEffect(() => {
+        /**
+         * Fetches the post details by ID.
+         *
+         * @remarks
+         * Assumes the backend provides an endpoint to fetch a post by its ID.
+         */
         const fetchPost = async () => {
             // Note: API endpoint for getting by ID is /posts/:id, but I implemented /posts/:slug for public.
             // I should have implemented /posts/:id for admin or use slug if I have it.

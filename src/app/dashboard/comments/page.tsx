@@ -4,6 +4,15 @@ import { useEffect, useState } from 'react';
 import api from '@/services/api';
 import { Trash, Check, X } from 'lucide-react';
 
+/**
+ * Page component for managing blog comments.
+ *
+ * @remarks
+ * Displays a list of comments and provides actions to approve, reject, or delete them.
+ * It fetches the comments from the API on mount and after any action.
+ *
+ * @returns The rendered Comments management page.
+ */
 export default function CommentsPage() {
     const [comments, setComments] = useState([]);
 
@@ -11,6 +20,9 @@ export default function CommentsPage() {
         fetchComments();
     }, []);
 
+    /**
+     * Fetches the list of comments from the API.
+     */
     const fetchComments = async () => {
         try {
             const { data } = await api.get('/comments');
@@ -20,6 +32,12 @@ export default function CommentsPage() {
         }
     };
 
+    /**
+     * Updates the status of a comment (e.g., to 'approved' or 'rejected').
+     *
+     * @param id - The ID of the comment to update.
+     * @param status - The new status to apply.
+     */
     const handleStatusUpdate = async (id: string, status: string) => {
         try {
             await api.put(`/comments/${id}`, { status });
@@ -29,6 +47,11 @@ export default function CommentsPage() {
         }
     };
 
+    /**
+     * Deletes a comment after user confirmation.
+     *
+     * @param id - The ID of the comment to delete.
+     */
     const handleDelete = async (id: string) => {
         if (confirm('Are you sure?')) {
             try {
